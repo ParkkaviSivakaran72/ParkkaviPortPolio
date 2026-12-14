@@ -6,13 +6,15 @@ const skills = {
 
     
   technical: {
-    Languages: ["Java", "JavaScript", "TypeScript", "Python", "C++"],
+    Languages: ["C++", "Java", "JavaScript", "Python", "TypeScript", "Go", "Kotlin"],
     Frontend: ["React", "HTML", "CSS", "Tailwind CSS"],
-    Backend: ["Node.js", "Express.js", "Spring Boot", "REST APIs"],
-    "Mobile Apps": ["React Native", "Expo"],
+    Backend: ["Node.js", "Express.js", "Spring Boot", "FastAPI", "REST APIs"],
+    "Mobile Apps": ["Flutter", "Android SDK", "React Native", "Expo"],
     Databases: ["MongoDB", "MySQL", "PostgreSQL", "Firebase"],
-    Tools: ["GitHub", "VS Code", "Postman", "IntelliJ"],
-    Concepts: ["OOP", "Data Structures & Algorithms"],
+    "AI & Robotics": ["Streamlit", "Pandas", "NumPy", "ROS Noetic", "Open3D", "PCL"],
+    "Cloud & DevOps": ["AWS", "Azure", "Docker", "DigitalOcean", "Linux (Ubuntu)", "WSL"],
+    Tools: ["Git", "GitHub", "Postman", "Maestro", "JMeter", "JIRA", "VS Code", "IntelliJ"],
+    Concepts: ["OOP", "Data Structures & Algorithms", "Computer Networks", "Parallel & Concurrent Programming"],
   },
   soft: [
     "Project Management",
@@ -69,6 +71,7 @@ function ProficiencyBar({ level, color = "indigo" }) {
     indigo: "from-indigo-400 to-indigo-600",
     purple: "from-purple-400 to-purple-600",
     emerald: "from-emerald-400 to-emerald-600",
+    sky: "from-sky-400 to-sky-600",
   };
   
   return (
@@ -121,6 +124,8 @@ export default function Skills() {
     Backend: "⚙️",
     "Mobile Apps": "📱",
     Databases: "🗄️",
+    "AI & Robotics": "🤖",
+    "Cloud & DevOps": "☁️",
     Tools: "🛠️",
     Concepts: "🧠",
   };
@@ -128,7 +133,7 @@ export default function Skills() {
   const focusAreas = [
     {
       label: "Full‑Stack Web Development",
-      desc: "End‑to‑end feature development with React, Node.js, Express, and modern databases. Experienced in REST APIs, state management, and authentication systems.",
+      desc: "End‑to‑end feature development with React, Node.js, Express, Spring Boot, and modern databases. Built a full-stack internal tool from scratch during my internship, with UI and API testing for reliability.",
       level: 90,
       color: "indigo",
       icon: "🌐"
@@ -142,10 +147,17 @@ export default function Skills() {
     },
     {
       label: "Mobile & Cross-Platform",
-      desc: "React Native development with modern tooling. Experience in building responsive, performant mobile applications with great user experience.",
-      level: 50,
+      desc: "Native Android development with Kotlin and the Android SDK, plus Flutter and React Native. Experience building sensor-driven, real-time mobile applications.",
+      level: 60,
       color: "emerald",
       icon: "📲"
+    },
+    {
+      label: "AI & Robotics Research",
+      desc: "Point-cloud registration and localization for UAVs with ROS Noetic, Open3D, and PCL, plus Python data pipelines and machine learning fundamentals.",
+      level: 60,
+      color: "sky",
+      icon: "🤖"
     },
   ];
 
@@ -203,7 +215,7 @@ export default function Skills() {
       {/* Focus Areas */}
       {activeView === "focus" && (
         <section className="animate-fadeIn">
-          <div className="grid gap-8 lg:grid-cols-3">
+          <div className="grid gap-8 md:grid-cols-2">
             {focusAreas.map(({ label, desc, level, color, icon }) => (
               <div
                 key={label}

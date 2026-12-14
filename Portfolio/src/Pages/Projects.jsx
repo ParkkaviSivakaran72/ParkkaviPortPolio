@@ -215,10 +215,37 @@ export default function Projects() {
   
   const projectList = [
     {
-      title: "Subscription-Based Online Course Platform",
-      period: "Jul 2025 – Present",
-      stack: ["React.js", "Node.js", "Express.js", "PostgreSQL"],
+      title: "Digital Twin-Based Navigation and Localization for UAVs in GPS-Denied Environments",
+      period: "Jul 2026 – Present",
+      stack: ["ROS Noetic", "Python", "C++", "Open3D", "PCL", "RViz", "Ubuntu"],
       highlights: [
+        "Developing a digital twin-based localization framework for UAV drift correction using point clouds",
+        "Conducting experimental benchmarking of registration and alignment algorithms across multiple simulations"
+      ],
+      links: [],
+      featured: true,
+      status: "in-progress",
+      category: "Research"
+    },
+    {
+      title: "ContextSense – Mobile Context Recognition System",
+      period: "Oct 2026 – Dec 2026",
+      stack: ["Kotlin", "Android SDK", "Python", "Pandas", "NumPy"],
+      highlights: [
+        "Engineered an Android application for real-time smartphone context recognition using accelerometer, light, and proximity sensors",
+        "Developed Python-based evaluation and synthetic data generation pipelines with configurable sampling rates",
+        "Implemented automated silent-mode functionality based on the recognized context"
+      ],
+      links: [],
+      category: "Mobile"
+    },
+    {
+      title: "Subscription-Based Online Course Platform",
+      period: "Jul 2025 – Oct 2025",
+      stack: ["React.js", "Node.js", "Express.js", "PostgreSQL", "REST", "JMeter", "DigitalOcean"],
+      highlights: [
+        "Delivered student course enrollment, course viewing, and query-submission features with tutor redirection",
+        "Built tutor dashboards to monitor student progress, manage comments, and answer queries",
         "Scalable e‑learning platform with subscription-based access and automated certificate generation",
         "Implemented secure authentication system with role‑based access control for students, instructors, and admins",
         "Built automated email notification system for course enrollment, completion, and payment confirmations",
@@ -231,7 +258,6 @@ export default function Projects() {
       ],
       image: "/images/projects/lms.png",
       featured: true,
-      status: "in-progress",
       category: "Full-Stack"
     },
     {
@@ -305,7 +331,7 @@ export default function Projects() {
     },
   ];
 
-  const categories = ["All", "Full-Stack", "Mobile"];
+  const categories = ["All", "Full-Stack", "Mobile", "Research"];
   
   const filteredProjects = activeCategory === "All" 
     ? projectList 
@@ -323,7 +349,7 @@ export default function Projects() {
         </h2>
         <div className="mx-auto h-1.5 w-24 rounded-full bg-gradient-to-r from-indigo-400 to-purple-400 mb-6" />
         <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
-          A curated selection of full-stack applications and mobile solutions, 
+          A curated selection of full-stack applications, mobile solutions, and research work,
           showcasing modern development practices and user-centered design.
         </p>
       </div>

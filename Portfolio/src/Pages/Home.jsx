@@ -7,7 +7,8 @@ export default function Home() {
   const roles = [
     "Computer Science & Engineering Undergraduate",
     "Full-Stack Developer",
-    "React & Node.js Enthusiast",
+    "Former Software Engineering Intern @ KAST",
+    "AI & Robotics Enthusiast",
     "Problem Solver",
   ];
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
@@ -41,10 +42,10 @@ export default function Home() {
   ];
 
   const quickStats = [
-    { number: "5+", label: "Projects Built", icon: "🚀", route: "projects" },
-    { number: "10+", label: "Technologies", icon: "💻", route: "skills" },
-    { number: "3+", label: "Certifications", icon: "📜", route: "experience" },
-    { number: "2+", label: "Awards Won", icon: "🏆", route: "experince" },
+    { number: "7+", label: "Projects Built", icon: "🚀", route: "projects" },
+    { number: "30+", label: "Technologies", icon: "💻", route: "skills" },
+    { number: "7", label: "Certifications", icon: "📜", route: "experience" },
+    { number: "3", label: "Awards & Honors", icon: "🏆", route: "experience" },
   ];
 
   // Role rotation effect
@@ -73,7 +74,7 @@ export default function Home() {
           <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-indigo-100 dark:bg-indigo-900/20 rounded-full blur-3xl opacity-30 animate-pulse"></div>
           <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-purple-100 dark:bg-purple-900/20 rounded-full blur-3xl opacity-30 animate-pulse delay-1000"></div>
         </div>
-        Main content
+        {/* Main content */}
         <div
           className={`relative transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
@@ -343,10 +344,12 @@ export default function Home() {
               </div>
 
               <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400 mb-4">
-                Passionate Computer Science & Engineering student at University
-                of Moratuwa, specializing in full-stack development with React,
-                Node.js, Express, and Spring Boot. Experienced in building
-                scalable applications with modern databases and REST APIs.
+                Computer Science and Engineering undergraduate at the University
+                of Moratuwa (CGPA 3.55/4.00), interested in full-stack
+                development and artificial intelligence. Experienced in building
+                and testing web applications with modern tools, with a focus on
+                clean, maintainable code. Enjoys learning new technologies and
+                solving real-world problems as part of a team.
               </p>
 
               <div className="flex items-center gap-2 text-sm text-indigo-600 dark:text-indigo-400 font-medium">
@@ -363,7 +366,7 @@ export default function Home() {
                     d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
                   />
                 </svg>
-                Ready for internship opportunities
+                Open to new opportunities
               </div>
             </div>
           </div>

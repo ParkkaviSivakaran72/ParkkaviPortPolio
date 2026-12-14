@@ -139,7 +139,121 @@ function StatCard({ number, label, icon }) {
   );
 }
 
+function WorkCard({ role, org, location, period, points = [], skillsLabel, skills = [] }) {
+  return (
+    <div className="rounded-3xl border border-sky-200 dark:border-sky-800 ring-2 ring-sky-50 dark:ring-sky-900/50 bg-white/80 dark:bg-gray-900/60 backdrop-blur p-6 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+      <div className="flex flex-wrap items-start justify-between gap-2 mb-1">
+        <h4 className="text-lg font-semibold text-gray-900 dark:text-gray-100 leading-tight">{role}</h4>
+        <span className="inline-block rounded-full border px-2.5 py-1 text-xs font-medium bg-sky-50/90 dark:bg-sky-900/30 border-sky-200 dark:border-sky-700 text-sky-700 dark:text-sky-300">
+          {period}
+        </span>
+      </div>
+      <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+        {org}{location ? ` · ${location}` : ""}
+      </p>
+      <ul className="space-y-2 mb-4">
+        {points.map((point, i) => (
+          <li key={i} className="flex gap-2 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+            {point}
+          </li>
+        ))}
+      </ul>
+      {skills.length > 0 && (
+        <div>
+          <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">{skillsLabel}</p>
+          <div className="flex flex-wrap gap-2">
+            {skills.map((skill) => (
+              <span key={skill} className="inline-block rounded-full border px-2.5 py-1 text-xs font-medium bg-gray-50/90 dark:bg-gray-800/60 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function EducationCard({ institution, degree, location, period, details = [] }) {
+  return (
+    <div className="rounded-3xl border border-purple-200 dark:border-purple-800 ring-2 ring-purple-50 dark:ring-purple-900/50 bg-white/80 dark:bg-gray-900/60 backdrop-blur p-6 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+      <div className="flex flex-wrap items-start justify-between gap-2 mb-1">
+        <h4 className="text-lg font-semibold text-gray-900 dark:text-gray-100 leading-tight">{institution}</h4>
+        <span className="inline-block rounded-full border px-2.5 py-1 text-xs font-medium bg-purple-50/90 dark:bg-purple-900/30 border-purple-200 dark:border-purple-700 text-purple-700 dark:text-purple-300">
+          {period}
+        </span>
+      </div>
+      <p className="text-sm italic text-gray-600 dark:text-gray-400 mb-4">
+        {degree} · {location}
+      </p>
+      <ul className="space-y-2">
+        {details.map(({ label, value }) => (
+          <li key={label} className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            <span className="font-semibold text-gray-900 dark:text-gray-100">{label}:</span> {value}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function Experience() {
+  const work = [
+    {
+      role: "Software Engineering Intern",
+      org: "KAST",
+      location: "Sri Lanka",
+      period: "Nov 2025 – May 2026",
+      points: [
+        "Researched, planned, and built a full-stack internal tool from scratch, across frontend and backend.",
+        "Developed and tested features with the backend team for reliable frontend–backend communication.",
+        "Performed UI and API testing to identify bugs, validate functionality, and improve reliability.",
+      ],
+      skillsLabel: "Tech Stack",
+      skills: ["React.js", "JavaScript", "Python", "Go", "Maestro", "REST APIs"],
+    },
+    {
+      role: "Teaching Assistant – Data Communication and Networks",
+      org: "University of Moratuwa",
+      location: "Sri Lanka",
+      period: "Jul 2026 – Nov 2026",
+      points: [
+        "Supported students in solving technical problems and understanding networking concepts.",
+      ],
+      skillsLabel: "Skills",
+      skills: ["Problem Solving", "Mentoring", "Networking Fundamentals"],
+    },
+  ];
+
+  const education = [
+    {
+      institution: "University of Moratuwa",
+      degree: "B.Sc. (Hons.) in Computer Science and Engineering",
+      location: "Moratuwa, Sri Lanka",
+      period: "2023 – Present",
+      details: [
+        { label: "CGPA", value: "3.55 / 4.00 (up to Semester 6)" },
+        {
+          label: "Relevant Coursework",
+          value:
+            "Data Structures & Algorithms, Database Systems, Program Construction, Programming Languages, Computer Networks, Computer Security, Advanced Software Engineering, Parallel & Concurrent Programming",
+        },
+      ],
+    },
+    {
+      institution: "Jaffna Vembadi Girls' High School",
+      degree: "G.C.E. Advanced Level (Physical Sciences)",
+      location: "Jaffna, Sri Lanka",
+      period: "2019 – 2021 (2022)",
+      details: [
+        { label: "Z-Score", value: "2.3911" },
+        { label: "Island Rank", value: "268" },
+        { label: "Results", value: "3As in Combined Mathematics, Physics, and Chemistry" },
+      ],
+    },
+  ];
+
   const volunteering = [
     { role: "Company Coordination Team Member", org: "CSE40 Career Fair", period: "Jan 2025" },
     { role: "Customer Relations Team Member", org: "OgT – AIESEC", period: "Sep 2024 – Dec 2024" },
@@ -148,6 +262,9 @@ export default function Experience() {
   ];
 
   const certifications = [
+    { title: "Agentic AI", org: "Coursera", date: "Nov 2026" },
+    { title: "Supervised Machine Learning", org: "Coursera", date: "Aug 2026" },
+    { title: "C++ Programming Workshop", org: "LSEG", date: "Apr 2026" },
     { title: "Full Stack Developer", org: "Simplilearn", date: "Jul 2025" },
     { title: "Introduction to MERN Stack", org: "Simplilearn", date: "Jul 2025" },
     { title: "Introduction to TypeScript", org: "Simplilearn", date: "Jul 2025" },
@@ -155,8 +272,8 @@ export default function Experience() {
   ];
 
   const awards = [
-    { title: "Mora Spirit360 – Finalist + Popular Award", org: "IEEE", date: "Apr 2025" },
-    { title: "Hackelite 1.0 – 1st Runners Up", org: "IEEE", date: "Oct 2024" },
+    { title: "Mora Spirit360 – Finalist and Popular Award", org: "IEEE", date: "Apr 2025" },
+    { title: "Hackelite 1.0 – 1st Runner-Up", org: "IEEE", date: "Oct 2024" },
     { title: "MoraXtreme 9.0 – Participant", org: "IEEE", date: "Oct 2024" },
   ];
 
@@ -174,16 +291,41 @@ export default function Experience() {
         </h2>
         <div className="mx-auto h-1.5 w-28 rounded-full bg-gradient-to-r from-indigo-400 to-purple-400 mb-6" />
         <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
-          A journey of continuous learning, professional growth, and recognition through 
-          volunteering, certifications, and competitive achievements.
+          A journey of continuous learning, professional growth, and recognition through
+          industry experience, teaching, volunteering, certifications, and competitive achievements.
         </p>
       </div>
 
       {/* Statistics */}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-16">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+        <StatCard number={work.length} label="Professional Roles" />
         <StatCard number={volunteering.length} label="Volunteer Roles"/>
         <StatCard number={certifications.length} label="Certifications" />
         <StatCard number={awards.length} label="Awards"  />
+      </div>
+
+      {/* Work Experience */}
+      <div className="mb-16">
+        <h3 className="flex items-center justify-center gap-3 text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-8 text-center">
+          <span className="text-3xl">💼</span> Work Experience
+        </h3>
+        <div className="grid gap-8 lg:grid-cols-2">
+          {work.map((job) => (
+            <WorkCard key={job.role} {...job} />
+          ))}
+        </div>
+      </div>
+
+      {/* Education */}
+      <div className="mb-16">
+        <h3 className="flex items-center justify-center gap-3 text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-8 text-center">
+          <span className="text-3xl">🎓</span> Education
+        </h3>
+        <div className="grid gap-8 lg:grid-cols-2">
+          {education.map((edu) => (
+            <EducationCard key={edu.institution} {...edu} />
+          ))}
+        </div>
       </div>
 
       {/* Main Cards */}
@@ -223,10 +365,12 @@ export default function Experience() {
           {/* Timeline items */}
           <div className="space-y-8">
             {[
-              { date: "Jan 2025", event: "Joined IEEE as Student Member", type: "membership" },
+              { date: "Nov 2026", event: "Completed Agentic AI Certification (Coursera)", type: "certification" },
+              { date: "Jul 2026", event: "Teaching Assistant – Data Communication and Networks", type: "work" },
+              { date: "Nov 2025", event: "Started as Software Engineering Intern at KAST", type: "work" },
               { date: "Jul 2025", event: "Completed Full Stack Developer Certification", type: "certification" },
               { date: "Apr 2025", event: "Won Popular Award at Mora Spirit360", type: "award" },
-              { date: "Oct 2024", event: "1st Runners Up at Hackelite 1.0", type: "award" },
+              { date: "Oct 2024", event: "1st Runner-Up at Hackelite 1.0", type: "award" },
             ].map((item, index) => (
               <div key={index} className={`flex items-center ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
                 <div className={`w-5/12 ${index % 2 === 0 ? 'text-right pr-8' : 'text-left pl-8'}`}>
