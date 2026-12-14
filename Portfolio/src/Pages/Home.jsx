@@ -89,7 +89,7 @@ export default function Home() {
                 <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
                 <div className="relative">
                   <img
-                    src="/images/profile.jpg"
+                    src="/images/profile.jpeg"
                     alt="Parkkavi Sivakaran"
                     className="w-64 h-64 lg:w-72 lg:h-72 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-2xl group-hover:scale-105 transition-transform duration-300"
                   />
